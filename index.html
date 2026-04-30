@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rameshwaram Cafe — Authentic South Indian Flavours</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep: #1B4332;
+    --green-primary: #2D6A4F;
+    --green-mid: #40916C;
+    --green-light: #74C69D;
+    --cream: #F5F3E7;
+    --cream-dark: #EDE9D0;
+    --gold: #D4AF37;
+    --gold-light: #E8CC6B;
+    --gold-dark: #A8860A;
+    --white: #FFFFFF;
+    --text-dark: #1A1A1A;
+    --text-mid: #3D3D3D;
+    --text-muted: #6B6B6B;
+    --shadow-sm: 0 4px 16px rgba(45,106,79,0.12);
+    --shadow-md: 0 8px 32px rgba(45,106,79,0.18);
+    --shadow-lg: 0 16px 48px rgba(45,106,79,0.22);
+    --shadow-gold: 0 8px 32px rgba(212,175,55,0.25);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Poppins', sans-serif; background: var(--cream); color: var(--text-dark); overflow-x: hidden; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--cream-dark); }
+  ::-webkit-scrollbar-thumb { background: var(--green-mid); border-radius: 3px; }
+
+  /* NAVBAR */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 4rem;
+    background: rgba(27,67,50,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(212,175,55,0.2);
+    transition: all 0.3s ease;
+  }
+  nav.scrolled { padding: 0.7rem 4rem; background: rgba(27,67,50,0.98); }
+  .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .nav-logo-icon {
+    width: 44px; height: 44px; background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 20px; box-shadow: 0 0 16px rgba(212,175,55,0.4);
+  }
+  .nav-logo-text { font-family: 'Playfair Display', serif; color: var(--cream); font-size: 1.2rem; font-weight: 600; line-height: 1.2; }
+  .nav-logo-sub { font-family: 'Poppins', sans-serif; color: var(--gold-light); font-size: 0.65rem; font-weight: 300; letter-spacing: 2px; text-transform: uppercase; }
+  .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+  .nav-links a { color: rgba(245,243,231,0.85); text-decoration: none; font-size: 0.85rem; font-weight: 400; letter-spacing: 0.5px; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--green-deep) !important; padding: 0.5rem 1.4rem;
+    border-radius: 50px; font-weight: 600 !important; font-size: 0.82rem !important;
+    box-shadow: 0 4px 16px rgba(212,175,55,0.35);
+    transition: all 0.3s ease !important;
+  }
+  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212,175,55,0.5) !important; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 2px; background: var(--cream); border-radius: 2px; transition: 0.3s; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(160deg, var(--green-deep) 0%, #1e4d38 40%, #2D6A4F 100%);
+  }
+  .hero-bg-pattern {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle at 20% 50%, rgba(212,175,55,0.05) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(116,198,157,0.08) 0%, transparent 40%);
+  }
+  /* Mandala SVG background */
+  .hero-mandala {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 700px; height: 700px; opacity: 0.04;
+  }
+  /* Banana leaves */
+  .leaf-left, .leaf-right {
+    position: absolute; bottom: 0; width: 280px; pointer-events: none;
+  }
+  .leaf-left { left: -30px; transform-origin: bottom left; animation: leafSway 6s ease-in-out infinite; }
+  .leaf-right { right: -30px; transform: scaleX(-1); transform-origin: bottom right; animation: leafSway 6s ease-in-out infinite 1s; }
+  @keyframes leafSway {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(3deg); }
+  }
+  .leaf-right { animation: leafSwayR 6s ease-in-out infinite 1s; }
+  @keyframes leafSwayR {
+    0%, 100% { transform: scaleX(-1) rotate(0deg); }
+    50% { transform: scaleX(-1) rotate(3deg); }
+  }
+  .hero-content {
+    position: relative; z-index: 10; text-align: center; max-width: 760px;
+    padding: 2rem; animation: heroFadeIn 1.2s ease forwards;
+  }
+  @keyframes heroFadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(212,175,55,0.15); border: 1px solid rgba(212,175,55,0.4);
+    color: var(--gold-light); padding: 0.4rem 1.2rem; border-radius: 50px;
+    font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 500;
+    margin-bottom: 1.5rem;
+  }
+  .hero-badge::before { content: '🍃'; font-size: 14px; }
+  .hero-dosa-container {
+    width: 260px; height: 260px; margin: 0 auto 2rem;
+    position: relative; animation: floatBowl 4s ease-in-out infinite;
+  }
+  @keyframes floatBowl { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+  .hero-dosa-plate {
+    width: 100%; height: 100%; border-radius: 50%;
+    background: linear-gradient(135deg, #3a7a3a 0%, #2a5a2a 40%, #1e4a1e 100%);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px rgba(212,175,55,0.2), inset 0 1px 0 rgba(255,255,255,0.1);
+    position: relative; overflow: hidden;
+  }
+  .hero-dosa-plate::before {
+    content: ''; position: absolute; inset: 8px; border-radius: 50%;
+    border: 2px solid rgba(212,175,55,0.3);
+  }
+  .hero-dosa-emoji { font-size: 90px; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3)); }
+  .hero-plate-shadow {
+    position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%);
+    width: 200px; height: 20px;
+    background: radial-gradient(ellipse, rgba(0,0,0,0.3) 0%, transparent 70%);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 5vw, 3.4rem);
+    color: var(--cream); font-weight: 700; line-height: 1.2; margin-bottom: 1rem;
+  }
+  .hero h1 em { color: var(--gold-light); font-style: italic; }
+  .hero p {
+    color: rgba(245,243,231,0.75); font-size: 1.05rem; font-weight: 300;
+    margin-bottom: 2.5rem; letter-spacing: 0.3px;
+  }
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    padding: 0.9rem 2.2rem; border-radius: 50px; font-size: 0.9rem; font-weight: 600;
+    text-decoration: none; transition: all 0.3s ease; cursor: pointer; border: none;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--green-deep);
+    box-shadow: 0 6px 24px rgba(212,175,55,0.4);
+    display: inline-block;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(212,175,55,0.55); }
+  .btn-outline {
+    padding: 0.9rem 2.2rem; border-radius: 50px; font-size: 0.9rem; font-weight: 500;
+    text-decoration: none; transition: all 0.3s ease; cursor: pointer;
+    border: 1.5px solid rgba(245,243,231,0.5); color: var(--cream);
+    background: rgba(245,243,231,0.08);
+    backdrop-filter: blur(4px);
+    display: inline-block;
+  }
+  .btn-outline:hover { background: rgba(245,243,231,0.15); border-color: var(--gold-light); color: var(--gold-light); transform: translateY(-3px); }
+  .hero-scroll {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: rgba(245,243,231,0.4); font-size: 0.72rem; letter-spacing: 2px;
+    text-transform: uppercase; animation: bounce 2s infinite;
+  }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+  .scroll-dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; }
+
+  /* SECTION COMMON */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; font-weight: 500;
+    color: var(--gold-dark); margin-bottom: 0.8rem; display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::before, .section-label::after { content: '◆'; font-size: 8px; color: var(--gold); }
+  .section-title {
+    font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 2.8rem);
+    color: var(--green-deep); font-weight: 700; line-height: 1.2; margin-bottom: 1rem;
+  }
+  .section-title em { color: var(--gold-dark); font-style: italic; }
+  .section-subtitle { color: var(--text-muted); font-size: 1rem; font-weight: 300; max-width: 500px; line-height: 1.7; }
+  .text-center { text-align: center; }
+  .text-center .section-label { justify-content: center; }
+  .text-center .section-subtitle { margin: 0 auto; }
+
+  /* MARQUEE STRIP */
+  .marquee-strip {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    padding: 0.9rem 0; overflow: hidden;
+  }
+  .marquee-track { display: flex; gap: 3rem; animation: marquee 20s linear infinite; white-space: nowrap; }
+  .marquee-track span { font-size: 0.8rem; font-weight: 600; color: var(--green-deep); letter-spacing: 1px; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+  .marquee-track span::after { content: '◆'; font-size: 8px; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* SIGNATURE SECTION */
+  .signature-section { background: var(--green-deep); position: relative; overflow: hidden; }
+  .signature-section::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 70% 50%, rgba(212,175,55,0.06) 0%, transparent 60%);
+  }
+  .signature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .sig-card {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(212,175,55,0.25);
+    border-radius: 20px; padding: 2rem; text-align: center; position: relative; overflow: hidden;
+    transition: all 0.4s ease; cursor: default;
+    backdrop-filter: blur(8px);
+  }
+  .sig-card::before {
+    content: ''; position: absolute; inset: 0; border-radius: 20px;
+    background: linear-gradient(135deg, rgba(212,175,55,0.08) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .sig-card:hover { transform: translateY(-8px); border-color: rgba(212,175,55,0.6); box-shadow: 0 20px 50px rgba(0,0,0,0.3), 0 0 30px rgba(212,175,55,0.15); }
+  .sig-card:hover::before { opacity: 1; }
+  .sig-emoji { font-size: 52px; margin-bottom: 1rem; display: block; }
+  .sig-card h3 { font-family: 'Playfair Display', serif; color: var(--cream); font-size: 1.2rem; margin-bottom: 0.4rem; }
+  .sig-card p { color: rgba(245,243,231,0.55); font-size: 0.82rem; font-weight: 300; line-height: 1.6; margin-bottom: 1rem; }
+  .sig-price { color: var(--gold-light); font-weight: 600; font-size: 1rem; }
+  .sig-badge {
+    position: absolute; top: 1rem; right: 1rem;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--green-deep); font-size: 0.62rem; font-weight: 700;
+    padding: 3px 10px; border-radius: 50px; letter-spacing: 1px; text-transform: uppercase;
+  }
+
+  /* MENU SECTION */
+  .menu-section { background: var(--cream); }
+  .menu-tabs {
+    display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 2.5rem 0;
+    border-bottom: 2px solid rgba(45,106,79,0.1); padding-bottom: 1.2rem;
+  }
+  .menu-tab {
+    padding: 0.6rem 1.4rem; border-radius: 50px; font-size: 0.82rem; font-weight: 500;
+    cursor: pointer; border: 1.5px solid rgba(45,106,79,0.2);
+    color: var(--green-primary); background: transparent;
+    transition: all 0.3s ease; font-family: 'Poppins', sans-serif;
+  }
+  .menu-tab.active, .menu-tab:hover {
+    background: linear-gradient(135deg, var(--green-primary), var(--green-mid));
+    color: var(--cream); border-color: transparent; box-shadow: var(--shadow-sm);
+  }
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+  .menu-category { display: none; }
+  .menu-category.active { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+  .menu-card {
+    background: var(--white); border-radius: 20px; overflow: hidden;
+    box-shadow: var(--shadow-sm); transition: all 0.4s ease; cursor: default;
+    border: 1px solid rgba(45,106,79,0.06);
+  }
+  .menu-card:hover { transform: translateY(-8px) scale(1.01); box-shadow: var(--shadow-lg); }
+  .menu-img {
+    height: 160px; background: linear-gradient(135deg, var(--green-light) 0%, var(--green-mid) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 64px; position: relative; overflow: hidden;
+  }
+  .menu-img::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.15) 100%);
+  }
+  .menu-tag {
+    position: absolute; top: 10px; left: 10px; z-index: 2;
+    background: rgba(27,67,50,0.85); color: var(--gold-light);
+    font-size: 0.62rem; font-weight: 600; letter-spacing: 1px;
+    padding: 3px 10px; border-radius: 50px; text-transform: uppercase;
+  }
+  .menu-veg {
+    position: absolute; top: 10px; right: 10px; z-index: 2;
+    width: 18px; height: 18px; border: 2px solid #2e7d32;
+    border-radius: 3px; display: flex; align-items: center; justify-content: center;
+    background: white;
+  }
+  .menu-veg::after { content: ''; width: 8px; height: 8px; background: #2e7d32; border-radius: 50%; }
+  .menu-body { padding: 1.2rem; }
+  .menu-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.4rem; }
+  .menu-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--green-deep); font-weight: 600; }
+  .menu-price { color: var(--gold-dark); font-weight: 700; font-size: 1rem; font-family: 'Poppins', sans-serif; white-space: nowrap; }
+  .menu-desc { color: var(--text-muted); font-size: 0.78rem; line-height: 1.6; font-weight: 300; }
+  .menu-card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; padding-top: 0.8rem; border-top: 1px solid rgba(45,106,79,0.08); }
+  .menu-stars { color: var(--gold); font-size: 0.72rem; }
+  .menu-add-btn {
+    background: linear-gradient(135deg, var(--green-primary), var(--green-mid));
+    color: white; border: none; border-radius: 50px; padding: 0.35rem 1rem;
+    font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: all 0.3s; font-family: 'Poppins', sans-serif;
+  }
+  .menu-add-btn:hover { box-shadow: var(--shadow-sm); transform: scale(1.05); }
+
+  /* TRADITION SECTION */
+  .tradition-section { background: linear-gradient(160deg, var(--green-deep) 0%, #1e4a38 100%); position: relative; overflow: hidden; }
+  .tradition-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-top: 3.5rem; }
+  .tradition-card {
+    text-align: center; padding: 2.5rem 1.5rem;
+    background: rgba(255,255,255,0.05); border-radius: 20px;
+    border: 1px solid rgba(212,175,55,0.15);
+    transition: all 0.3s ease;
+  }
+  .tradition-card:hover { background: rgba(255,255,255,0.08); transform: translateY(-6px); border-color: rgba(212,175,55,0.35); }
+  .tradition-icon {
+    width: 70px; height: 70px; margin: 0 auto 1.2rem;
+    border-radius: 50%; background: linear-gradient(135deg, rgba(212,175,55,0.2), rgba(212,175,55,0.05));
+    border: 1.5px solid rgba(212,175,55,0.4);
+    display: flex; align-items: center; justify-content: center; font-size: 28px;
+  }
+  .tradition-card h4 { font-family: 'Playfair Display', serif; color: var(--cream); font-size: 1.05rem; margin-bottom: 0.5rem; }
+  .tradition-card p { color: rgba(245,243,231,0.5); font-size: 0.8rem; font-weight: 300; line-height: 1.6; }
+
+  /* GALLERY */
+  .gallery-section { background: var(--cream-dark); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 280px 280px;
+    gap: 1rem; margin-top: 3rem;
+  }
+  .gallery-item {
+    border-radius: 16px; overflow: hidden; position: relative; cursor: pointer;
+    background: linear-gradient(135deg, var(--green-light), var(--green-mid));
+  }
+  .gallery-item:first-child { grid-row: 1 / 3; }
+  .gallery-emoji { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 72px; }
+  .gallery-item::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 30%, rgba(27,67,50,0.7) 100%);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .gallery-item:hover::after { opacity: 1; }
+  .gallery-item:hover .gallery-emoji { transform: scale(1.15); transition: transform 0.4s; }
+  .gallery-caption {
+    position: absolute; bottom: 1rem; left: 1rem; right: 1rem; z-index: 2;
+    color: white; font-size: 0.85rem; font-weight: 500; opacity: 0; transition: opacity 0.4s;
+    transform: translateY(10px); transition: all 0.4s;
+  }
+  .gallery-item:hover .gallery-caption { opacity: 1; transform: translateY(0); }
+  .gallery-item:nth-child(1) { background: linear-gradient(135deg, #1e5c3a, #2D6A4F); }
+  .gallery-item:nth-child(2) { background: linear-gradient(135deg, #4a7c2f, #6aaa45); }
+  .gallery-item:nth-child(3) { background: linear-gradient(135deg, #8B4513, #a0522d); }
+  .gallery-item:nth-child(4) { background: linear-gradient(135deg, #2D6A4F, #40916C); }
+  .gallery-item:nth-child(5) { background: linear-gradient(135deg, #6B3A2A, #8b5e52); }
+
+  /* TESTIMONIALS */
+  .testimonials-section { background: var(--cream); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .testi-card {
+    background: var(--white); border-radius: 20px; padding: 2rem;
+    box-shadow: var(--shadow-sm); border: 1px solid rgba(45,106,79,0.08);
+    transition: all 0.3s ease; position: relative;
+  }
+  .testi-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+  .testi-card::before {
+    content: '"'; font-family: 'Playfair Display', serif; font-size: 80px; line-height: 1;
+    color: rgba(45,106,79,0.08); position: absolute; top: 0.5rem; right: 1.5rem;
+  }
+  .testi-stars { color: var(--gold); margin-bottom: 1rem; font-size: 0.9rem; }
+  .testi-text { color: var(--text-mid); font-size: 0.88rem; line-height: 1.8; font-weight: 300; margin-bottom: 1.5rem; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--green-primary), var(--green-mid));
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: 600; font-size: 0.9rem;
+  }
+  .testi-name { font-weight: 600; font-size: 0.9rem; color: var(--green-deep); }
+  .testi-location { font-size: 0.75rem; color: var(--text-muted); font-weight: 300; }
+
+  /* LOCATION */
+  .location-section { background: var(--green-deep); }
+  .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3rem; align-items: start; }
+  .location-info-cards { display: flex; flex-direction: column; gap: 1.2rem; }
+  .location-card {
+    background: rgba(255,255,255,0.07); border-radius: 16px; padding: 1.5rem;
+    border: 1px solid rgba(212,175,55,0.2); display: flex; align-items: flex-start; gap: 1rem;
+    transition: all 0.3s;
+  }
+  .location-card:hover { background: rgba(255,255,255,0.1); border-color: rgba(212,175,55,0.4); }
+  .location-icon { font-size: 24px; min-width: 40px; }
+  .location-card h4 { font-family: 'Playfair Display', serif; color: var(--cream); font-size: 1rem; margin-bottom: 0.3rem; }
+  .location-card p, .location-card li { color: rgba(245,243,231,0.6); font-size: 0.82rem; font-weight: 300; line-height: 1.7; }
+  .location-card ul { list-style: none; }
+  .map-container {
+    border-radius: 20px; overflow: hidden; border: 2px solid rgba(212,175,55,0.25);
+    box-shadow: var(--shadow-lg); height: 380px;
+    background: linear-gradient(135deg, #1e3a2e, #2D6A4F);
+    display: flex; align-items: center; justify-content: center; position: relative;
+  }
+  .map-placeholder { text-align: center; }
+  .map-pin { font-size: 48px; margin-bottom: 1rem; animation: mapPinBounce 2s infinite; }
+  @keyframes mapPinBounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+  .map-placeholder p { color: rgba(245,243,231,0.7); font-size: 0.9rem; }
+  .map-placeholder strong { color: var(--gold-light); display: block; font-size: 1.1rem; margin-bottom: 0.4rem; font-family: 'Playfair Display', serif; }
+
+  /* FOOTER */
+  footer {
+    background: #0d2b1e;
+    padding: 4rem 2rem 2rem; border-top: 1px solid rgba(212,175,55,0.15);
+  }
+  .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; }
+  .footer-brand .nav-logo-text { font-size: 1.4rem; color: var(--cream); }
+  .footer-tagline { color: rgba(245,243,231,0.45); font-size: 0.82rem; font-weight: 300; line-height: 1.7; margin-top: 0.8rem; margin-bottom: 1.5rem; max-width: 260px; }
+  .footer-socials { display: flex; gap: 0.8rem; }
+  .social-btn {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: rgba(212,175,55,0.1); border: 1px solid rgba(212,175,55,0.25);
+    display: flex; align-items: center; justify-content: center; font-size: 14px;
+    cursor: pointer; transition: all 0.3s; text-decoration: none; color: var(--gold-light);
+  }
+  .social-btn:hover { background: var(--gold); color: var(--green-deep); transform: translateY(-3px); }
+  .footer-col h5 {
+    font-family: 'Playfair Display', serif; color: var(--cream); font-size: 1rem;
+    margin-bottom: 1.2rem; padding-bottom: 0.6rem; border-bottom: 1px solid rgba(212,175,55,0.2);
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-col ul a { color: rgba(245,243,231,0.5); text-decoration: none; font-size: 0.82rem; font-weight: 300; transition: color 0.3s; }
+  .footer-col ul a:hover { color: var(--gold-light); }
+  .footer-col p { color: rgba(245,243,231,0.5); font-size: 0.82rem; font-weight: 300; line-height: 1.8; }
+  .footer-bottom {
+    max-width: 1200px; margin: 3rem auto 0;
+    padding-top: 1.5rem; border-top: 1px solid rgba(212,175,55,0.1);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: gap;
+  }
+  .footer-bottom p { color: rgba(245,243,231,0.3); font-size: 0.76rem; }
+  .footer-bottom span { color: var(--gold-light); }
+
+  /* FLOATING BUTTONS */
+  .whatsapp-btn {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+    width: 56px; height: 56px; border-radius: 50%;
+    background: #25D366; box-shadow: 0 6px 24px rgba(37,211,102,0.4);
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; font-size: 24px;
+    transition: all 0.3s ease; animation: pulse 3s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 6px 24px rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 6px 40px rgba(37,211,102,0.7); }
+  }
+  .whatsapp-btn:hover { transform: scale(1.15) translateY(-3px); }
+  .sticky-order {
+    position: fixed; bottom: 2rem; left: 2rem; z-index: 999;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--green-deep); padding: 0.7rem 1.5rem; border-radius: 50px;
+    font-size: 0.82rem; font-weight: 700; text-decoration: none;
+    box-shadow: 0 6px 24px rgba(212,175,55,0.4); transition: all 0.3s;
+    border: none; cursor: pointer; font-family: 'Poppins', sans-serif;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .sticky-order:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(212,175,55,0.6); }
+
+  /* KOLAM PATTERN */
+  .kolam-divider { text-align: center; padding: 1rem 0; overflow: hidden; }
+  .kolam-divider svg { width: 300px; height: 40px; opacity: 0.3; }
+
+  /* ANIMATIONS */
+  .fade-up { opacity: 0; transform: translateY(30px); transition: all 0.7s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    nav.scrolled { padding: 0.7rem 1.5rem; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-item:first-child { grid-row: auto; grid-column: 1 / -1; }
+    .location-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .hero-dosa-container { width: 200px; height: 200px; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 4rem 1.2rem; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-item { height: 200px; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+    .hero-btns { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">🍃</div>
+    <div>
+      <div class="nav-logo-text">Rameshwaram</div>
+      <div class="nav-logo-sub">Cafe · Est. 2010</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#signature">Signature</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#location">Visit Us</a></li>
+    <li><a href="#menu" class="nav-cta">Order Now</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMobileMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-pattern"></div>
+
+  <!-- Mandala -->
+  <svg class="hero-mandala" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="250" cy="250" r="240" stroke="gold" stroke-width="0.5" fill="none"/>
+    <circle cx="250" cy="250" r="200" stroke="gold" stroke-width="0.5" fill="none"/>
+    <circle cx="250" cy="250" r="160" stroke="gold" stroke-width="0.5" fill="none"/>
+    <circle cx="250" cy="250" r="120" stroke="gold" stroke-width="0.5" fill="none"/>
+    <circle cx="250" cy="250" r="80" stroke="gold" stroke-width="0.5" fill="none"/>
+    <circle cx="250" cy="250" r="40" stroke="gold" stroke-width="0.5" fill="none"/>
+    <line x1="10" y1="250" x2="490" y2="250" stroke="gold" stroke-width="0.5"/>
+    <line x1="250" y1="10" x2="250" y2="490" stroke="gold" stroke-width="0.5"/>
+    <line x1="80" y1="80" x2="420" y2="420" stroke="gold" stroke-width="0.5"/>
+    <line x1="420" y1="80" x2="80" y2="420" stroke="gold" stroke-width="0.5"/>
+    <line x1="130" y1="50" x2="370" y2="450" stroke="gold" stroke-width="0.3"/>
+    <line x1="370" y1="50" x2="130" y2="450" stroke="gold" stroke-width="0.3"/>
+    <line x1="50" y1="130" x2="450" y2="370" stroke="gold" stroke-width="0.3"/>
+    <line x1="50" y1="370" x2="450" y2="130" stroke="gold" stroke-width="0.3"/>
+    <polygon points="250,50 280,190 420,190 310,270 350,410 250,325 150,410 190,270 80,190 220,190" stroke="gold" stroke-width="0.5" fill="none"/>
+  </svg>
+
+  <!-- Banana Leaves -->
+  <svg class="leaf-left" viewBox="0 0 200 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M50 500 Q20 380 30 280 Q40 180 80 100 Q120 20 160 10 Q140 80 130 160 Q120 240 140 320 Q160 400 150 500 Z" fill="#1a5c3a" opacity="0.7"/>
+    <path d="M90 500 Q60 400 70 320 Q80 240 100 170 Q120 100 150 50 Q135 110 130 190 Q125 270 145 340 Q165 410 160 500 Z" fill="#40916C" opacity="0.5"/>
+    <line x1="95" y1="480" x2="115" y2="80" stroke="#74C69D" stroke-width="1.5" opacity="0.4"/>
+    <line x1="95" y1="480" x2="80" y2="300" stroke="#74C69D" stroke-width="0.8" opacity="0.3"/>
+    <line x1="95" y1="480" x2="130" y2="250" stroke="#74C69D" stroke-width="0.8" opacity="0.3"/>
+  </svg>
+  <svg class="leaf-right" viewBox="0 0 200 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M50 500 Q20 380 30 280 Q40 180 80 100 Q120 20 160 10 Q140 80 130 160 Q120 240 140 320 Q160 400 150 500 Z" fill="#1a5c3a" opacity="0.7"/>
+    <path d="M90 500 Q60 400 70 320 Q80 240 100 170 Q120 100 150 50 Q135 110 130 190 Q125 270 145 340 Q165 410 160 500 Z" fill="#40916C" opacity="0.5"/>
+    <line x1="95" y1="480" x2="115" y2="80" stroke="#74C69D" stroke-width="1.5" opacity="0.4"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-badge">Authentic South Indian Cuisine</div>
+    <div class="hero-dosa-container">
+      <div class="hero-dosa-plate">
+        <span class="hero-dosa-emoji">🫔</span>
+      </div>
+      <div class="hero-plate-shadow"></div>
+    </div>
+    <h1>Authentic South Indian <em>Flavours,</em> Served Fresh</h1>
+    <p>Experience tradition, purity, and taste in every bite — crafted with love since 2010</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-primary">🍽️ View Menu</a>
+      <a href="#location" class="btn-outline">📍 Visit Our Cafe</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-dot"></div>
+    Scroll Down
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>Pure Ghee Dosas</span><span>Fresh Ground Batter</span><span>100% Vegetarian</span>
+    <span>Filter Coffee</span><span>Traditional Recipes</span><span>Hygienic Kitchen</span>
+    <span>Family Owned</span><span>Est. 2010</span><span>Bangalore's Favourite</span>
+    <span>Pure Ghee Dosas</span><span>Fresh Ground Batter</span><span>100% Vegetarian</span>
+    <span>Filter Coffee</span><span>Traditional Recipes</span><span>Hygienic Kitchen</span>
+    <span>Family Owned</span><span>Est. 2010</span><span>Bangalore's Favourite</span>
+  </div>
+</div>
+
+<!-- SIGNATURE ITEMS -->
+<section class="signature-section" id="signature">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-label">Chef's Choice</div>
+      <h2 class="section-title" style="color:var(--cream)">Our <em>Signature</em> Delights</h2>
+      <p class="section-subtitle" style="color:rgba(245,243,231,0.55)">Dishes that define us — crafted with generations of love and the finest ingredients</p>
+    </div>
+    <div class="signature-grid fade-up">
+      <div class="sig-card">
+        <span class="sig-badge">Best Seller</span>
+        <span class="sig-emoji">🫔</span>
+        <h3>Ghee Dosa</h3>
+        <p>Paper-thin crispy dosa lavishly drizzled with pure homemade ghee — golden, aromatic perfection</p>
+        <div class="sig-price">₹ 90</div>
+      </div>
+      <div class="sig-card">
+        <span class="sig-badge">Must Try</span>
+        <span class="sig-emoji">🟤</span>
+        <h3>Podi Idli</h3>
+        <p>Soft steamed idlis tossed in our secret gun-powder spice blend with rich sesame ghee</p>
+        <div class="sig-price">₹ 60</div>
+      </div>
+      <div class="sig-card">
+        <span class="sig-badge">Classic</span>
+        <span class="sig-emoji">☕</span>
+        <h3>Filter Coffee</h3>
+        <p>Slow-brewed Coorg Arabica, frothed to perfection in traditional steel dabara-tumbler</p>
+        <div class="sig-price">₹ 30</div>
+      </div>
+      <div class="sig-card">
+        <span class="sig-badge">Fan Fav</span>
+        <span class="sig-emoji">🍩</span>
+        <h3>Vada Sambar</h3>
+        <p>Crispy golden vadas dunked in our slow-simmered aromatic sambar with fresh coconut chutney</p>
+        <div class="sig-price">₹ 60</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="container">
+    <div>
+      <div class="section-label">Full Menu</div>
+      <h2 class="section-title">Every Dish, A <em>Story</em></h2>
+      <p class="section-subtitle">From morning breakfast to evening snacks — all cooked fresh, every hour</p>
+    </div>
+    <div class="menu-tabs">
+      <button class="menu-tab active" onclick="switchTab('breakfast', this)">🌅 Breakfast</button>
+      <button class="menu-tab" onclick="switchTab('dosas', this)">🫔 Dosas</button>
+      <button class="menu-tab" onclick="switchTab('idli', this)">🟤 Idli & Vada</button>
+      <button class="menu-tab" onclick="switchTab('rice', this)">🍚 Rice Items</button>
+      <button class="menu-tab" onclick="switchTab('snacks', this)">🥜 Snacks</button>
+      <button class="menu-tab" onclick="switchTab('beverages', this)">☕ Beverages</button>
+    </div>
+
+    <!-- BREAKFAST -->
+    <div class="menu-category active" id="cat-breakfast">
+      <div class="menu-card">
+        <div class="menu-img" style="background:linear-gradient(135deg,#e8d87a,#c4a020)"><span style="font-size:64px">🫔</span><div class="menu-veg"></div><div class="menu-tag">Popular</div></div>
+        <div class="menu-body"><div class="menu-card-top"><span class="menu-name">Pongal</span><span class="menu-price">₹ 70</span></div><p class="menu-desc">Comfort rice porridge with moong dal, black pepper & cashews, served with sambar and chutney</p><div class="menu-card-footer"><div class="menu-stars">★★★★★</div><button class="menu-add-btn">+ Add</button></div></div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-img" style="background:linear-gradient(135deg,#f5c842,#e8a020)"><span style="font-size:64px">🟡</span><div class="menu-veg"></div></div>
+        <div class="menu-body"><div class="menu-card-top"><span class="menu-name">Upma</span><span class="menu-price">₹ 55</span></div><p class="menu-desc">Fluffy semolina cooked with fresh vegetables, curry leaves, and tempering of mustard seeds</p><div class="menu-card-footer"><div class="menu-stars">★★★★☆</div><button class="menu-add-btn">+ Add</button></div></div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-img" style="background:linear-gradient(135deg,#a8d5a2,#4a8f45)"><span style="font-size:64px">🍵</span><div class="menu-veg"></div><div class="menu-tag">New</div></div>
+        <div class="menu-body"><div class="menu-card-top"><span class="menu-name">Kesari Bath</span><span class="menu-price">₹ 50</span></div><p class="menu-desc">Sweet saffron-orange semolina pudding with cashews, raisins and pure ghee — a festive morning treat</p><div class="menu-card-footer"><div class="menu-stars">★★★★★</div><button class="menu-add-btn">+ Add</button></div></div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-img" style="background:linear-gradient(135deg,#d4a855,#8B6914)"><span style="font-size:64px">🥣</span><div class="menu-veg"></div></div>
+        <div class="menu-body"><div class="menu-card-top"><span class="menu-name">Bisibele Bath</span><span class="menu-price">₹ 90</span></div><p class="menu-desc">Hearty Karnataka classic — rice, lentils & vegetables simmered in tangy tamarind-spice gravy</p><div class="menu-card-footer"><div class="menu-stars">★★★★★</div><button class="menu-add-btn">+ Add</button></div></div>
+      </div>
+    </div>
+
+    <!-- DOSAS -->
+    <div class="menu-category" id="cat-dosas">
+      <div class="menu-card">
+        <div class="menu-img" style="background:linear-gradient(135deg,#c9a227,#8B6914)"><span style="font-size:64px">🫔</span><div class="menu-veg"></div><div class="menu-tag">Bestseller</div></div>
+        <div class="menu-body"><div class="menu-card-top"><span class="menu-name">Masala Dosa</span><span class="menu-price">₹ 80</span></div><p class="menu-desc">Golden crispy dosa stuffed with spiced potato-onion filling, served with sambar & three chutneys</p><div class="menu-card-footer"><div class="menu-stars">★★★★★</div><button class="menu-add-btn">+ Add</button></div></div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-img" style="background:linear-gradient(135deg,#e8c870,#c49020)"><span style="font-size:64px">🍽️</span><div class="menu-veg"></div></div>
+        <div class="menu-body"><div class="menu-card-top"><span class="menu-name">Plain Dosa</span><span class="menu-price">₹ 50</span></div><p class="menu-desc">Classic thin crispy rice-lentil crepe served with fresh coconut chutney and piping hot sambar</p><div class="menu-card-footer"><div class="menu-stars">★★★★☆</div><button class="menu-add-btn">+ Add</button></div></div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-img" style="background:linear-gradient(135deg,#f0d060,#d4a020)"><span style="font-size:64px">✨</span><div class="menu-veg"></div><div class="menu-tag">Signature</div></div>
+        <div class="menu-body"><div class="menu-card-top"><span class="menu-name">Ghee Dosa</span><span class="menu-price">₹ 90</span></div><p class="menu-desc">Extra-crispy dosa flooded with pure desi ghee — our most celebrated dish, incredibly aromatic</p><div class="menu-card-footer"><div class="menu-stars">★★★★★</div><button class="menu-add-btn">+ Add</button></div></div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-img" style="background:linear-gradient(135deg,#e0b060,#c07820)"><span style="font-size:64px">🌿</span><div class="menu-veg"></div></div>
+        <div class="menu-body"><div class="menu-card-top"><span class="menu-name">Set Dosa</span><span class="menu-price">₹ 65</span></div><p class="menu-desc">Soft spongy trio of small dosas, perfect for dipping in our thick vegetable sagu or sambar</p><div class="menu-card-footer"><div class="menu-stars">★★★★☆</div><button class="menu-add-btn">+ Add</button></div></div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-img" style="background:linear-gradient(135deg,#d4c090,#a08040)"><span style="font-size:64px">🫓</span><div class="menu-veg"></div></div>
+        <div class="menu-body"><div class="menu-card-top"><span class="menu-name">Rava Dosa</span><span class="menu-price">₹ 75</span></div><p class="menu-desc">Lacy, net-like crispy dosa made from semolina, rice flour & spices — delightfully crunchy texture</p><div class="menu-card-footer"><div class="menu-stars">★★★★★</div><button class="menu-add-btn">+ Add</button></div></div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-img" style="background:linear-gradient(135deg,#b8a060,#806030)"><span style="font-size:64px">🔥</span><div class="menu-veg"></div></div>
+        <div class="menu-body"><div class="menu-card-top"><span class="menu-name">Onion Uttapam</span><span class="menu-price">₹ 70</span></div><p class="menu-desc">Thick savory pancake topped generously with caramelised onions, green chilies & fresh coriander</p><div class="menu-card-footer"><div class="menu-stars">★★★★☆</div><button class="menu-add-btn">+ Add</button></div></div>
+      </div>
+    </div>
+
+    <!-- IDLI & VADA -->
+    <div class="menu-category" id="cat-idli">
+      <div class="menu-card">
+        <div class="menu-img" style="background:linear-gradient(135deg,#e8e0d0,#c0b090)"><span style="font-size:64px">🟤</span><div class="menu-veg"></div><div class="menu-tag">Classic</div></div>
+        <div class="menu-body"><div class="menu-card-top"><span class="menu-name">Plain Idli</span><span class="menu-price">₹ 40</span></div><p class="menu-desc">Pillowy-soft steamed rice cakes, served with sambar and coconut & tomato chutneys</p><div class="menu-card-footer"><div class="menu-stars">★★★★☆</div><button class="menu-add-btn">+ Add</button></div></div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-img" style="background:linear-gradient(135deg,#d0c8b0,#a09070)"><span style="font-size:64px">🌰</span><div class="menu-veg"></div><div class="menu-tag">Bestseller</div></div>
+        <div class="menu-body"><div class="menu-card-top"><span class="menu-name">Rava Idli</span><span class="menu-price">₹ 50</span></div><p class="menu-desc">Fluffy semolina idlis tempered with mustard, curry leaves & cashews — a Bangalore invention</p><div class="menu-card-footer"><div class="menu-stars">★★★★★</div><button class="menu-add-btn">+ Add</button></div></div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-img" style="background:linear-gradient(135deg,#c8a870,#906840)"><span style="font-size:64px">🍩</span><div class="menu-veg"></div><div class="menu-tag">Popular</div></div>
+        <div class="menu-body"><div class="menu-card-top"><span class="menu-name">Vada Sambar</span><span class="menu-price">₹ 60</span></div><p class="menu-desc">Crispy ring-shaped urad dal vadas immersed in our deeply spiced, tamarind-base sambar</p><div class="menu-card-footer"><div class="menu-stars">★★★★★</div><button class="menu-add-btn">+ Add</button></div></div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-img" style="background:linear-gradient(135deg,#d8b880,#a08848)"><span style="font-size:64px">🌿</span><div class="menu-veg"></div></div>
+        <div class="menu-body"><div class="menu-card-top"><span class="menu-name">Podi Idli</span><span class="menu-price">₹ 60</span></div><p class="menu-desc">Mini idlis tossed in homemade spice podi with aromatic ghee — addictive and full of character</p><div class="menu-card-footer"><div class="menu-stars">★★★★★</div><button class="menu-add-btn">+ Add</button></div></div>
+      </div>
+    </div>
+
+    <!-- RICE ITEMS -->
+    <div class="menu-category" id="cat-rice">
+      <div class="menu-card">
+        <div class="menu-img" style="background:linear-gradient(135deg,#d4c060,#a89020)"><span style="font-size:64px">🍚</span><div class="menu-veg"></div><div class="menu-tag">Heritage</div></div>
+        <div class="menu-body"><div class="menu-card-top"><span class="menu-name">Bisibele Bath</span><span class="menu-price">₹ 90</span></div><p class="menu-desc">Karnataka's iconic lentil-rice-vegetable casserole cooked in house-made bisibele powder & ghee</p><div class="menu-card-footer"><div class="menu-stars">★★★★★</div><button class="menu-add-btn">+ Add</button></div></div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-img" style="background:linear-gradient(135deg,#90c870,#508040)"><span style="font-size:64px">🥗</span><div class="menu-veg"></div></div>
+        <div class="menu-body"><div class="menu-card-top"><span class="menu-name">Lemon Rice</span><span class="menu-price">₹ 70</span></div><p class="menu-desc">Bright tangy rice tempered with turmeric, peanuts, curry leaves & fresh lemon juice</p><div class="menu-card-footer"><div class="menu-stars">★★★★☆</div><button class="menu-add-btn">+ Add</button></div></div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-img" style="background:linear-gradient(135deg,#c8a040,#807020)"><span style="font-size:64px">🫙</span><div class="menu-veg"></div></div>
+        <div class="menu-body"><div class="menu-card-top"><span class="menu-name">Tamarind Rice</span><span class="menu-price">₹ 75</span></div><p class="menu-desc">Deep-flavoured Puliyogare — rice in a complex tamarind-sesame-spice paste with fried peanuts</p><div class="menu-card-footer"><div class="menu-stars">★★★★★</div><button class="menu-add-btn">+ Add</button></div></div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-img" style="background:linear-gradient(135deg,#f0e090,#d0c050)"><span style="font-size:64px">🌾</span><div class="menu-veg"></div><div class="menu-tag">New</div></div>
+        <div class="menu-body"><div class="menu-card-top"><span class="menu-name">Curd Rice</span><span class="menu-price">₹ 65</span></div><p class="menu-desc">Cooling yogurt rice tempered with mustard, pomegranate pearls, and green chili — ultimate comfort</p><div class="menu-card-footer"><div class="menu-stars">★★★★☆</div><button class="menu-add-btn">+ Add</button></div></div>
+      </div>
+    </div>
+
+    <!-- SNACKS -->
+    <div class="menu-category" id="cat-snacks">
+      <div class="menu-card">
+        <div class="menu-img" style="background:linear-gradient(135deg,#e8b060,#c07830)"><span style="font-size:64px">🥜</span><div class="menu-veg"></div><div class="menu-tag">Evening Special</div></div>
+        <div class="menu-body"><div class="menu-card-top"><span class="menu-name">Masala Vada</span><span class="menu-price">₹ 45</span></div><p class="menu-desc">Spiced chana dal fritters with onion, fennel & green chili — crispy outside, melt inside</p><div class="menu-card-footer"><div class="menu-stars">★★★★☆</div><button class="menu-add-btn">+ Add</button></div></div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-img" style="background:linear-gradient(135deg,#d09050,#906020)"><span style="font-size:64px">🫘</span><div class="menu-veg"></div></div>
+        <div class="menu-body"><div class="menu-card-top"><span class="menu-name">Bondas</span><span class="menu-price">₹ 40</span></div><p class="menu-desc">Golden batter-fried potato balls spiced with ginger, chili & coriander — perfect chai companion</p><div class="menu-card-footer"><div class="menu-stars">★★★★☆</div><button class="menu-add-btn">+ Add</button></div></div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-img" style="background:linear-gradient(135deg,#a0c880,#508050)"><span style="font-size:64px">🌿</span><div class="menu-veg"></div></div>
+        <div class="menu-body"><div class="menu-card-top"><span class="menu-name">Medu Vada</span><span class="menu-price">₹ 50</span></div><p class="menu-desc">Classic ring-shaped urad dal vadas, crispy golden exterior with a tender, fluffy center</p><div class="menu-card-footer"><div class="menu-stars">★★★★★</div><button class="menu-add-btn">+ Add</button></div></div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-img" style="background:linear-gradient(135deg,#c8d080,#7a9040)"><span style="font-size:64px">🥙</span><div class="menu-veg"></div><div class="menu-tag">Hot & New</div></div>
+        <div class="menu-body"><div class="menu-card-top"><span class="menu-name">Paniyaram</span><span class="menu-price">₹ 55</span></div><p class="menu-desc">Small round dumplings in special iron pan, served with fiery red chutney — street-food soul</p><div class="menu-card-footer"><div class="menu-stars">★★★★★</div><button class="menu-add-btn">+ Add</button></div></div>
+      </div>
+    </div>
+
+    <!-- BEVERAGES -->
+    <div class="menu-category" id="cat-beverages">
+      <div class="menu-card">
+        <div class="menu-img" style="background:linear-gradient(135deg,#6B3A1A,#3d1a08)"><span style="font-size:64px">☕</span><div class="menu-veg"></div><div class="menu-tag">Signature</div></div>
+        <div class="menu-body"><div class="menu-card-top"><span class="menu-name">Filter Coffee</span><span class="menu-price">₹ 30</span></div><p class="menu-desc">South India's soul — strong decoction, fresh milk, lovingly frothed in brass dabara-tumbler</p><div class="menu-card-footer"><div class="menu-stars">★★★★★</div><button class="menu-add-btn">+ Add</button></div></div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-img" style="background:linear-gradient(135deg,#8B4513,#5a2a0a)"><span style="font-size:64px">🫖</span><div class="menu-veg"></div></div>
+        <div class="menu-body"><div class="menu-card-top"><span class="menu-name">Masala Tea</span><span class="menu-price">₹ 25</span></div><p class="menu-desc">Freshly brewed ginger-cardamom chai with homemade masala blend and full-cream milk</p><div class="menu-card-footer"><div class="menu-stars">★★★★☆</div><button class="menu-add-btn">+ Add</button></div></div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-img" style="background:linear-gradient(135deg,#e8f0d8,#b0c890)"><span style="font-size:64px">🥛</span><div class="menu-veg"></div></div>
+        <div class="menu-body"><div class="menu-card-top"><span class="menu-name">Buttermilk</span><span class="menu-price">₹ 20</span></div><p class="menu-desc">Cool refreshing chaas tempered with curry leaves, ginger & asafoetida — traditional digestif</p><div class="menu-card-footer"><div class="menu-stars">★★★★☆</div><button class="menu-add-btn">+ Add</button></div></div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-img" style="background:linear-gradient(135deg,#90c8a0,#308050)"><span style="font-size:64px">🌿</span><div class="menu-veg"></div><div class="menu-tag">Summer Fav</div></div>
+        <div class="menu-body"><div class="menu-card-top"><span class="menu-name">Tender Coconut</span><span class="menu-price">₹ 45</span></div><p class="menu-desc">Fresh Kerala tender coconut served with its sweet flesh — pure nature's refreshment</p><div class="menu-card-footer"><div class="menu-stars">★★★★★</div><button class="menu-add-btn">+ Add</button></div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TRADITION & QUALITY -->
+<section class="tradition-section" id="tradition">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-label" style="color:var(--gold-light)">Our Promise</div>
+      <h2 class="section-title" style="color:var(--cream)">Tradition Meets <em>Purity</em></h2>
+      <p class="section-subtitle" style="color:rgba(245,243,231,0.55)">Every plate is a testament to our unwavering commitment to authenticity and quality</p>
+    </div>
+    <div class="tradition-grid fade-up">
+      <div class="tradition-card">
+        <div class="tradition-icon">🌾</div>
+        <h4>Freshly Ground Batter</h4>
+        <p>Stone-ground urad dal and parboiled rice batter prepared fresh each morning by our master chef</p>
+      </div>
+      <div class="tradition-card">
+        <div class="tradition-icon">✨</div>
+        <h4>Pure Ghee</h4>
+        <p>Homemade clarified butter sourced from local dairy farms — nothing artificial, nothing compromised</p>
+      </div>
+      <div class="tradition-card">
+        <div class="tradition-icon">📜</div>
+        <h4>Traditional Recipes</h4>
+        <p>Century-old family recipes passed down through generations, preserving authentic South Indian flavours</p>
+      </div>
+      <div class="tradition-card">
+        <div class="tradition-icon">🛡️</div>
+        <h4>Hygienic Preparation</h4>
+        <p>FSSAI-certified kitchen with daily sanitation protocols — your health is our highest priority</p>
+      </div>
+      <div class="tradition-card">
+        <div class="tradition-icon">🌿</div>
+        <h4>Fresh Ingredients</h4>
+        <p>Locally sourced vegetables, spices and herbs — handpicked every morning from trusted farmers</p>
+      </div>
+      <div class="tradition-card">
+        <div class="tradition-icon">🍃</div>
+        <h4>Banana Leaf Service</h4>
+        <p>Weekend specials served on authentic banana leaves — eco-friendly and truly traditional dining</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-label">Visual Stories</div>
+      <h2 class="section-title">A Glimpse of Our <em>World</em></h2>
+      <p class="section-subtitle">Where food is not just served — it is experienced, celebrated and remembered</p>
+    </div>
+    <div class="gallery-grid fade-up" style="margin-top:3rem">
+      <div class="gallery-item">
+        <div class="gallery-emoji">🍽️</div>
+        <div class="gallery-caption">Family Dining Experience</div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-emoji">🫔</div>
+        <div class="gallery-caption">Live Dosa Cooking</div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-emoji">☕</div>
+        <div class="gallery-caption">Filter Coffee Art</div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-emoji">👨‍👩‍👧‍👦</div>
+        <div class="gallery-caption">Families Together</div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-emoji">🌿</div>
+        <div class="gallery-caption">Banana Leaf Special</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="testimonials">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-label">Guest Reviews</div>
+      <h2 class="section-title">What Our Guests <em>Say</em></h2>
+      <p class="section-subtitle">Thousands of happy diners — these are their stories</p>
+    </div>
+    <div class="testimonials-grid fade-up">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The Ghee Dosa here is simply unparalleled — I've had dosas across Karnataka, and Rameshwaram's version takes it to another level. The crispy texture and aroma of pure ghee is unforgettable."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">RK</div>
+          <div><div class="testi-name">Rajesh Kumar</div><div class="testi-location">Bangalore, Karnataka</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Filter coffee here transports me straight to my grandmother's kitchen in Coorg. That rich decoction, the perfect milk ratio, the frothing technique — pure nostalgia in a steel tumbler."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#a06020,#c08030)">PS</div>
+          <div><div class="testi-name">Priya Sharma</div><div class="testi-location">Chennai, Tamil Nadu</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Bisibele Bath on Sunday mornings is now a ritual for our family. The spice blend is so well-balanced — comforting and warming. The staff are warm and it feels like eating at home."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#1a5c3a,#2D6A4F)">MN</div>
+          <div><div class="testi-name">Meena Nair</div><div class="testi-location">Hyderabad, Telangana</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"As a food blogger, I've visited hundreds of restaurants. Rameshwaram stands out for its consistency and soulfulness. The Podi Idli is my top recommendation to every South Indian food lover."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#6B1A2A,#9a2a3a)">AV</div>
+          <div><div class="testi-name">Ananya Verma</div><div class="testi-location">Mumbai, Maharashtra</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★☆</div>
+        <p class="testi-text">"Visited with my family from Dubai and it exceeded all expectations. Rava Dosa was incredibly lacy and crisp, the chutneys were bursting with freshness. Authentic beyond words!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#3a2a6B,#5a3a9a)">SR</div>
+          <div><div class="testi-name">Suresh Rao</div><div class="testi-location">Dubai, UAE</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location-section" id="location">
+  <div class="container">
+    <div>
+      <div class="section-label" style="color:var(--gold-light)">Find Us</div>
+      <h2 class="section-title" style="color:var(--cream)">Come, <em>Visit</em> Us</h2>
+      <p class="section-subtitle" style="color:rgba(245,243,231,0.55)">We're conveniently located in the heart of the city, ready to serve you fresh every morning</p>
+    </div>
+    <div class="location-grid">
+      <div class="location-info-cards">
+        <div class="location-card">
+          <div class="location-icon">📍</div>
+          <div>
+            <h4>Our Address</h4>
+            <p>12, 4th Cross, Indiranagar<br>Bangalore — 560038<br>Karnataka, India</p>
+          </div>
+        </div>
+        <div class="location-card">
+          <div class="location-icon">🕐</div>
+          <div>
+            <h4>Opening Hours</h4>
+            <ul>
+              <li>Mon – Fri: 6:30 AM – 10:30 PM</li>
+              <li>Saturday: 6:00 AM – 11:00 PM</li>
+              <li>Sunday: 6:00 AM – 11:30 PM</li>
+              <li style="color:var(--gold-light);font-weight:500">Banana Leaf Special — Sundays Only</li>
+            </ul>
+          </div>
+        </div>
+        <div class="location-card">
+          <div class="location-icon">📞</div>
+          <div>
+            <h4>Contact Us</h4>
+            <p>+91 98765 43210<br>+91 80 4567 8900<br>cafe@rameshwaram.in</p>
+          </div>
+        </div>
+        <div class="location-card">
+          <div class="location-icon">🚗</div>
+          <div>
+            <h4>Getting Here</h4>
+            <p>100m from Indiranagar Metro Station (Purple Line)<br>Ample parking available on 4th Cross Road</p>
+          </div>
+        </div>
+      </div>
+      <div class="map-container">
+        <div class="map-placeholder">
+          <div class="map-pin">📍</div>
+          <p>
+            <strong>Rameshwaram Cafe</strong>
+            12, 4th Cross, Indiranagar<br>
+            Bangalore — 560038<br><br>
+            <a href="https://maps.google.com" target="_blank" style="color:var(--gold-light);font-size:0.85rem;">View on Google Maps →</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="nav-logo" style="display:flex;align-items:center;gap:12px;margin-bottom:1rem">
+        <div class="nav-logo-icon">🍃</div>
+        <div>
+          <div class="nav-logo-text">Rameshwaram Cafe</div>
+          <div class="nav-logo-sub" style="color:var(--gold-light)">Est. 2010 · Bangalore</div>
+        </div>
+      </div>
+      <p class="footer-tagline">Serving authentic South Indian flavours with love, tradition, and pure ingredients since 2010. Every meal is a celebration of our culture.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn" title="Instagram">📸</a>
+        <a href="#" class="social-btn" title="Facebook">📘</a>
+        <a href="#" class="social-btn" title="YouTube">▶️</a>
+        <a href="#" class="social-btn" title="WhatsApp">💬</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Our Menu</a></li>
+        <li><a href="#signature">Signature Dishes</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#location">Visit Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Our Menu</h5>
+      <ul>
+        <li><a href="#menu">Breakfast</a></li>
+        <li><a href="#menu">Dosas</a></li>
+        <li><a href="#menu">Idli & Vada</a></li>
+        <li><a href="#menu">Rice Items</a></li>
+        <li><a href="#menu">Snacks</a></li>
+        <li><a href="#menu">Beverages</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <p>12, 4th Cross<br>Indiranagar, Bangalore<br>Karnataka — 560038<br><br>
+        +91 98765 43210<br>cafe@rameshwaram.in<br><br>
+        <span style="color:var(--gold-light)">Mon–Fri: 6:30 AM – 10:30 PM</span><br>
+        <span style="color:var(--gold-light)">Weekends: 6:00 AM – 11:30 PM</span>
+      </p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Rameshwaram Cafe. Made with <span>❤️</span> in Bangalore.</p>
+    <p>Designed for <span>authentic South Indian dining experiences</span></p>
+  </div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<a href="https://wa.me/919876543210" class="whatsapp-btn" target="_blank" title="Chat on WhatsApp">💬</a>
+<button class="sticky-order" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">🍽️ Order Now</button>
+
+<script>
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Menu tab switching
+  function switchTab(cat, btn) {
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.menu-category').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('cat-' + cat).classList.add('active');
+  }
+
+  // Mobile menu
+  function toggleMobileMenu() {
+    const links = document.querySelector('.nav-links');
+    if (links.style.display === 'flex') {
+      links.style.display = 'none';
+    } else {
+      links.style.cssText = 'display:flex;flex-direction:column;position:fixed;top:70px;left:0;right:0;background:rgba(27,67,50,0.98);padding:2rem;gap:1.5rem;backdrop-filter:blur(16px);z-index:999;';
+      links.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => links.style.display = 'none');
+      });
+    }
+  }
+
+  // Intersection observer for fade animations
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+  // Add btn feedback
+  document.querySelectorAll('.menu-add-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      this.textContent = '✓ Added';
+      this.style.background = 'linear-gradient(135deg, #D4AF37, #A8860A)';
+      setTimeout(() => {
+        this.textContent = '+ Add';
+        this.style.background = '';
+      }, 1500);
+    });
+  });
+</script>
+</body>
+</html>
